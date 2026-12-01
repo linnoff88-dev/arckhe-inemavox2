@@ -1,8 +1,10 @@
-# ARCKHÉVOX 2
+[![arckhe-inemavox2 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-inemavox2/)
+
+# arckheVOX 2
 
 Suite de IA para videos: dublagem automatica, transcricao, corte de clips e download.
 
-Funciona **sem GPU** â€” tudo via API cloud (Groq, OpenAI) ou processamento local em CPU.
+Funciona **sem GPU** — tudo via API cloud (Groq, OpenAI) ou processamento local em CPU.
 
 ---
 
@@ -26,8 +28,8 @@ brew install ffmpeg python git
 ### 2. Clonar o projeto
 
 ```bash
-git clone https://github.com/linnoff88-dev/ARCKHÉvox2.git
-cd ARCKHÉvox2
+git clone https://github.com/linnoff88-dev/arckhevox2.git
+cd arckhevox2
 ```
 
 ---
@@ -158,7 +160,7 @@ ANTHROPIC_API_KEY=sk-ant-...
 
 ### Traducao offline (sem internet)
 
-Por padrao o projeto usa **M2M100** (modelo da Meta) para traducao â€” funciona **100% offline** sem precisar de API key.
+Por padrao o projeto usa **M2M100** (modelo da Meta) para traducao — funciona **100% offline** sem precisar de API key.
 
 Se quiser melhor qualidade contextual, configure um LLM cloud:
 
@@ -217,7 +219,3 @@ ffmpeg -version
 - **TTS**: Edge TTS (Microsoft, gratis) ou Piper (offline)
 - **Video**: ffmpeg, yt-dlp
 - **Backend**: FastAPI + WebSocket (Python)
-
----
-
-Projeto  - ARCKHÉe

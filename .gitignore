@@ -20,7 +20,7 @@ testesxxx/
 *.wav
 *.jpg
 *.jpeg
-*.png
+# *.png
 
 # System files
 nul
