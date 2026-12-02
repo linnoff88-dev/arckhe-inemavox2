@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arckhe-inemavox2 — ARCKHÉ AI</title>
+<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-inemavox2/capa/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
+.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
+.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
+.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
+.nav a:hover{border-color:#6C67BD;color:#6C67BD}
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
+.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
+.wrap p{margin:.8rem 0}
+.wrap strong{color:#AA85B1}
+.wrap a{color:#697B93}
+.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
+.wrap li{margin:.4rem 0}
+pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
+code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
+td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
+img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
+.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
+.rodape a{color:#697B93}
+</style>
+</head>
+<body>
+<div class="hero"><h1>arckhe-inemavox2</h1><p>Suite de IA para videos: dublagem automatica, transcricao, corte de clips e download.</p></div>
+<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-inemavox2/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-inemavox2/guia/">Guia</a></div>
+<div class="wrap">
+<p><a href="capa/capa.png">![arckhe-inemavox2 — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-inemavox2/)</p>
+<h1>arckheVOX 2</h1>
+<p>Suite de IA para videos: dublagem automatica, transcricao, corte de clips e download.</p>
+<p>Funciona <strong>sem GPU</strong> — tudo via API cloud (Groq, OpenAI) ou processamento local em CPU.</p>
+<p>---</p>
+<h2>O que voce precisa antes de comecar</h2>
+<h3>1. Instalar dependencias do sistema</h3>
+<p><strong>Ubuntu/Debian:</strong></p>
+<pre>
+sudo apt update
+sudo apt install ffmpeg python3 python3-pip git
+</pre>
+<p><strong>Mac (com Homebrew):</strong></p>
+<pre>
+brew install ffmpeg python git
+</pre>
+<p>---</p>
+<h3>2. Clonar o projeto</h3>
+<pre>
+git clone https://github.com/linnoff88-dev/arckhevox2.git
+cd arckhevox2
+</pre>
+<p>---</p>
+<h3>3. Instalar dependencias Python</h3>
+<pre>
+pip install -r requirements.txt
+pip install -r api/requirements.txt
+</pre>
+<p>---</p>
+<h3>4. Configurar API Keys (importante!)</h3>
+<p>Copie o arquivo de exemplo e edite:</p>
+<pre>
+cp .env.example .env
+</pre>
+<p>Abra o arquivo <code>.env</code> em qualquer editor de texto e preencha:</p>
+<pre>
+GROQ_API_KEY=gsk_SuaChaveAqui
+</pre>
+<p><strong>Como obter a chave Groq (gratis):</strong></p>
+<p>1. Acesse <a href="https://console.groq.com">console.groq.com</a></p>
+<p>2. Crie uma conta gratuita</p>
+<p>3. Va em "API Keys" e crie uma nova chave</p>
+<p>4. Copie a chave e cole no <code>.env</code></p>
+<p>> A chave Groq e <strong>gratis</strong> e serve tanto para transcricao (Whisper) quanto para analise de clipes virais.</p>
+<p>---</p>
+<h3>5. Iniciar o servidor</h3>
+<pre>
+python -m uvicorn api.server:app --host 0.0.0.0 --port 8010 --reload
+</pre>
+<p>Abra no navegador: <strong>http://localhost:8010</strong></p>
+<p>---</p>
+<h2>Como usar</h2>
+<h3>Dublar um video</h3>
+<p>1. Va em <strong>Dublar</strong> no menu</p>
+<p>2. Cole a URL do YouTube (ou suba um arquivo local)</p>
+<p>3. Selecione o idioma de destino (ex: Portugues)</p>
+<p>4. Escolha a voz (Edge TTS tem varias vozes naturais)</p>
+<p>5. Clique em <strong>Iniciar</strong> e aguarde</p>
+<p>O video dublado sera gerado automaticamente.</p>
+<p>---</p>
+<h3>Transcrever um video</h3>
+<p>1. Va em <strong>Transcrever</strong></p>
+<p>2. Cole a URL ou suba o arquivo</p>
+<p>3. Escolha o engine:</p>
+<ul>
+<li><strong>Groq</strong> (recomendado): rapido, precisa de internet</li>
+<li><strong>Whisper CPU</strong>: lento, funciona offline</li>
+</ul>
+<p>4. Baixe o resultado em SRT, TXT ou JSON</p>
+<p>---</p>
+<h3>Cortar clips virais</h3>
+<p>1. Va em <strong>Cortar</strong></p>
+<p>2. Cole a URL do video</p>
+<p>3. Escolha o modo:</p>
+<ul>
+<li><strong>Manual</strong>: voce define os timestamps (ex: <code>00:30-02:15, 05:00-07:30</code>)</li>
+<li><strong>Viral</strong>: IA identifica os melhores momentos automaticamente</li>
+<li><strong>Por assunto</strong>: IA divide o video por topicos</li>
+</ul>
+<p>4. Baixe os clips em ZIP</p>
+<p>---</p>
+<h3>Baixar videos</h3>
+<p>1. Va em <strong>Baixar</strong></p>
+<p>2. Cole a URL (YouTube, TikTok, Instagram, Facebook, etc.)</p>
+<p>3. Escolha a qualidade</p>
+<p>4. Baixe o arquivo</p>
+<p>---</p>
+<h2>Configuracoes avancadas</h2>
+<h3>Trocar o engine de transcricao</h3>
+<p>No arquivo <code>.env</code>:</p>
+<pre>
+# Opcoes: groq | whisper-cpu | openai
+STT_ENGINE=groq
+</pre>
+<table>
+<tr><th>Engine</th><th>Velocidade</th><th>Requer internet</th><th>Custo</th></tr>
+<tr><th>`groq`</th><th>Muito rapido</th><th>Sim</th><th>Gratis</th></tr>
+<tr><th>`whisper-cpu`</th><th>Lento</th><th>Nao</th><th>Gratis</th></tr>
+<tr><th>`openai`</th><th>Rapido</th><th>Sim</th><th>Pago ($0.006/min)</th></tr>
+</table>
+<p>---</p>
+<h3>Trocar o provider de LLM (analise de clipes)</h3>
+<pre>
+# Groq e o padrao (gratis e rapido)
+LLM_PROVIDER=groq
+
+# Outras opcoes
+LLM_PROVIDER=openai
+OPENAI_API_KEY=sk-...
+
+LLM_PROVIDER=anthropic
+ANTHROPIC_API_KEY=sk-ant-...
+</pre>
+<p>---</p>
+<h3>Traducao offline (sem internet)</h3>
+<p>Por padrao o projeto usa <strong>M2M100</strong> (modelo da Meta) para traducao — funciona <strong>100% offline</strong> sem precisar de API key.</p>
+<p>Se quiser melhor qualidade contextual, configure um LLM cloud:</p>
+<pre>
+TRANSLATION_ENGINE=llm-cloud
+LLM_PROVIDER=groq
+GROQ_API_KEY=gsk_...
+</pre>
+<p>---</p>
+<h2>Solucao de problemas</h2>
+<h3>&quot;GROQ_API_KEY nao configurada&quot;</h3>
+<p>Voce nao criou o arquivo <code>.env</code> ou nao preencheu a chave. Siga o passo 4 acima.</p>
+<h3>Transcricao muito lenta</h3>
+<p>Voce esta usando o engine <code>whisper-cpu</code>. Troque para <code>groq</code> no <code>.env</code>.</p>
+<h3>Erro no download do video</h3>
+<p>Atualize o yt-dlp:</p>
+<pre>
+pip install -U yt-dlp
+</pre>
+<h3>O servidor nao inicia</h3>
+<p>Verifique se instalou todos os requisitos:</p>
+<pre>
+pip install -r requirements.txt
+pip install -r api/requirements.txt
+</pre>
+<p>Verifique se o ffmpeg esta instalado:</p>
+<pre>
+ffmpeg -version
+</pre>
+<p>---</p>
+<h2>Requisitos minimos</h2>
+<table>
+<tr><th>Componente</th><th>Minimo</th></tr>
+<tr><th>Python</th><th>3.10+</th></tr>
+<tr><th>RAM</th><th>4 GB</th></tr>
+<tr><th>Disco</th><th>5 GB livres</th></tr>
+<tr><th>Internet</th><th>Para Groq / Edge TTS / downloads</th></tr>
+<tr><th>GPU</th><th>**Nao necessario**</th></tr>
+</table>
+<p>---</p>
+<h2>Tecnologias</h2>
+<ul>
+<li><strong>Transcricao</strong>: Groq Whisper API ou Faster-Whisper (CPU)</li>
+<li><strong>Traducao</strong>: M2M100 (Meta, offline) ou LLM cloud (Groq, OpenAI, Claude)</li>
+<li><strong>TTS</strong>: Edge TTS (Microsoft, gratis) ou Piper (offline)</li>
+<li><strong>Video</strong>: ffmpeg, yt-dlp</li>
+<li><strong>Backend</strong>: FastAPI + WebSocket (Python)</li>
+</ul>
+</div>
+<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-inemavox2">arckhe-inemavox2</a></div>
+</body>
+</html>
