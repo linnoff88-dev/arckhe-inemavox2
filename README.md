@@ -1,4 +1,4 @@
-[![arckhe-inemavox2 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-inemavox2/)
+[![arckhe-vox2 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-vox2/)
 
 # arckheVOX 2
 
