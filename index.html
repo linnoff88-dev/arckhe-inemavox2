@@ -1,144 +1,55 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>arckhe-vox2 — ARCKHÉ AI</title>
-<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-vox2/capa/favicon.ico" type="image/x-icon">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
-.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
-.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
-.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
-.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
-.nav a:hover{border-color:#6C67BD;color:#6C67BD}
-.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
-.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
-.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
-.wrap p{margin:.8rem 0}
-.wrap strong{color:#AA85B1}
-.wrap a{color:#697B93}
-.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
-.wrap li{margin:.4rem 0}
-pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
-code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
-th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
-td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
-img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
-.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
-.rodape a{color:#697B93}
-</style>
-</head>
-<body>
-<div class="hero"><h1>arckhe-vox2</h1><p>Suite de IA para videos: dublagem automatica, transcricao, corte de clips e download.</p></div>
-<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-vox2/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-vox2/guia/">Guia</a></div>
-<div class="wrap">
-<p><a href="capa/capa.png">![arckhe-vox2 — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-vox2/)</p>
-<h1>arckheVOX 2</h1>
-<p>Suite de IA para videos: dublagem automatica, transcricao, corte de clips e download.</p>
-<p>Funciona <strong>sem GPU</strong> — tudo via API cloud (Groq, OpenAI) ou processamento local em CPU.</p>
-<p>---</p>
-<h2>O que voce precisa antes de comecar</h2>
-<h3>1. Instalar dependencias do sistema</h3>
-<p><strong>Ubuntu/Debian:</strong></p>
-<pre>
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>arckhe-vox2 — ARCKHÉ AI</title> <link rel="icon" href="https://linnoff88-dev.github.io/arckhe-vox2/capa/favicon.ico" type="image/x-icon"> <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6c67bd,#697b93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.hero p{color:#aa85b1;margin:1rem auto;max-width:700px}.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}.nav a{color:#697b93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}.nav a:hover{border-color:#6c67bd;color:#6c67bd}.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}.wrap h2{color:#6c67bd;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}.wrap h3{color:#aa85b1;font-size:1.05rem;margin:1rem 0 .5rem}.wrap p{margin:.8rem 0}.wrap strong{color:#aa85b1}.wrap a{color:#697b93}.wrap ol,.wrap ul{margin:.8rem 0 .8rem 1.3rem}.wrap li{margin:.4rem 0}pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#aa85b1;font-size:.9em}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}th{background:#14141f;color:#6c67bd;text-align:left;padding:.6rem;border:1px solid #26263a}td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}.rodape a{color:#697b93}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="hero"><h1>arckhe-vox2</h1><p>Suite de IA para videos: dublagem automatica, transcricao, corte de clips e download.</p></div> <div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-vox2/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-vox2/guia/">Guia</a></div> <div class="wrap"> <p><a href="capa/capa.png">![arckhe-vox2 — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-vox2/)</p> <h1>arckheVOX 2</h1> <p>Suite de IA para videos: dublagem automatica, transcricao, corte de clips e download.</p> <p>Funciona <strong>sem GPU</strong> — tudo via API cloud (Groq, OpenAI) ou processamento local em CPU.</p> <p>---</p> <h2>O que voce precisa antes de comecar</h2> <h3>1. Instalar dependencias do sistema</h3> <p><strong>Ubuntu/Debian:</strong></p> <pre>
 sudo apt update
 sudo apt install ffmpeg python3 python3-pip git
-</pre>
-<p><strong>Mac (com Homebrew):</strong></p>
-<pre>
+</pre> <p><strong>Mac (com Homebrew):</strong></p> <pre>
 brew install ffmpeg python git
-</pre>
-<p>---</p>
-<h3>2. Clonar o projeto</h3>
-<pre>
+</pre> <p>---</p> <h3>2. Clonar o projeto</h3> <pre>
 git clone https://github.com/linnoff88-dev/arckhevox2.git
 cd arckhevox2
-</pre>
-<p>---</p>
-<h3>3. Instalar dependencias Python</h3>
-<pre>
+</pre> <p>---</p> <h3>3. Instalar dependencias Python</h3> <pre>
 pip install -r requirements.txt
 pip install -r api/requirements.txt
-</pre>
-<p>---</p>
-<h3>4. Configurar API Keys (importante!)</h3>
-<p>Copie o arquivo de exemplo e edite:</p>
-<pre>
+</pre> <p>---</p> <h3>4. Configurar API Keys (importante!)</h3> <p>Copie o arquivo de exemplo e edite:</p> <pre>
 cp .env.example .env
-</pre>
-<p>Abra o arquivo <code>.env</code> em qualquer editor de texto e preencha:</p>
-<pre>
+</pre> <p>Abra o arquivo <code>.env</code> em qualquer editor de texto e preencha:</p> <pre>
 GROQ_API_KEY=gsk_SuaChaveAqui
-</pre>
-<p><strong>Como obter a chave Groq (gratis):</strong></p>
-<p>1. Acesse <a href="https://console.groq.com">console.groq.com</a></p>
-<p>2. Crie uma conta gratuita</p>
-<p>3. Va em "API Keys" e crie uma nova chave</p>
-<p>4. Copie a chave e cole no <code>.env</code></p>
-<p>> A chave Groq e <strong>gratis</strong> e serve tanto para transcricao (Whisper) quanto para analise de clipes virais.</p>
-<p>---</p>
-<h3>5. Iniciar o servidor</h3>
-<pre>
+</pre> <p><strong>Como obter a chave Groq (gratis):</strong></p> <p>1. Acesse <a href="https://console.groq.com">console.groq.com</a></p> <p>2. Crie uma conta gratuita</p> <p>3. Va em "API Keys" e crie uma nova chave</p> <p>4. Copie a chave e cole no <code>.env</code></p> <p>> A chave Groq e <strong>gratis</strong> e serve tanto para transcricao (Whisper) quanto para analise de clipes virais.</p> <p>---</p> <h3>5. Iniciar o servidor</h3> <pre>
 python -m uvicorn api.server:app --host 0.0.0.0 --port 8010 --reload
-</pre>
-<p>Abra no navegador: <strong>http://localhost:8010</strong></p>
-<p>---</p>
-<h2>Como usar</h2>
-<h3>Dublar um video</h3>
-<p>1. Va em <strong>Dublar</strong> no menu</p>
-<p>2. Cole a URL do YouTube (ou suba um arquivo local)</p>
-<p>3. Selecione o idioma de destino (ex: Portugues)</p>
-<p>4. Escolha a voz (Edge TTS tem varias vozes naturais)</p>
-<p>5. Clique em <strong>Iniciar</strong> e aguarde</p>
-<p>O video dublado sera gerado automaticamente.</p>
-<p>---</p>
-<h3>Transcrever um video</h3>
-<p>1. Va em <strong>Transcrever</strong></p>
-<p>2. Cole a URL ou suba o arquivo</p>
-<p>3. Escolha o engine:</p>
-<ul>
-<li><strong>Groq</strong> (recomendado): rapido, precisa de internet</li>
-<li><strong>Whisper CPU</strong>: lento, funciona offline</li>
-</ul>
-<p>4. Baixe o resultado em SRT, TXT ou JSON</p>
-<p>---</p>
-<h3>Cortar clips virais</h3>
-<p>1. Va em <strong>Cortar</strong></p>
-<p>2. Cole a URL do video</p>
-<p>3. Escolha o modo:</p>
-<ul>
-<li><strong>Manual</strong>: voce define os timestamps (ex: <code>00:30-02:15, 05:00-07:30</code>)</li>
-<li><strong>Viral</strong>: IA identifica os melhores momentos automaticamente</li>
-<li><strong>Por assunto</strong>: IA divide o video por topicos</li>
-</ul>
-<p>4. Baixe os clips em ZIP</p>
-<p>---</p>
-<h3>Baixar videos</h3>
-<p>1. Va em <strong>Baixar</strong></p>
-<p>2. Cole a URL (YouTube, TikTok, Instagram, Facebook, etc.)</p>
-<p>3. Escolha a qualidade</p>
-<p>4. Baixe o arquivo</p>
-<p>---</p>
-<h2>Configuracoes avancadas</h2>
-<h3>Trocar o engine de transcricao</h3>
-<p>No arquivo <code>.env</code>:</p>
-<pre>
+</pre> <p>Abra no navegador: <strong>http://localhost:8010</strong></p> <p>---</p> <h2>Como usar</h2> <h3>Dublar um video</h3> <p>1. Va em <strong>Dublar</strong> no menu</p> <p>2. Cole a URL do YouTube (ou suba um arquivo local)</p> <p>3. Selecione o idioma de destino (ex: Portugues)</p> <p>4. Escolha a voz (Edge TTS tem varias vozes naturais)</p> <p>5. Clique em <strong>Iniciar</strong> e aguarde</p> <p>O video dublado sera gerado automaticamente.</p> <p>---</p> <h3>Transcrever um video</h3> <p>1. Va em <strong>Transcrever</strong></p> <p>2. Cole a URL ou suba o arquivo</p> <p>3. Escolha o engine:</p> <ul> <li><strong>Groq</strong> (recomendado): rapido, precisa de internet</li> <li><strong>Whisper CPU</strong>: lento, funciona offline</li> </ul> <p>4. Baixe o resultado em SRT, TXT ou JSON</p> <p>---</p> <h3>Cortar clips virais</h3> <p>1. Va em <strong>Cortar</strong></p> <p>2. Cole a URL do video</p> <p>3. Escolha o modo:</p> <ul> <li><strong>Manual</strong>: voce define os timestamps (ex: <code>00:30-02:15, 05:00-07:30</code>)</li> <li><strong>Viral</strong>: IA identifica os melhores momentos automaticamente</li> <li><strong>Por assunto</strong>: IA divide o video por topicos</li> </ul> <p>4. Baixe os clips em ZIP</p> <p>---</p> <h3>Baixar videos</h3> <p>1. Va em <strong>Baixar</strong></p> <p>2. Cole a URL (YouTube, TikTok, Instagram, Facebook, etc.)</p> <p>3. Escolha a qualidade</p> <p>4. Baixe o arquivo</p> <p>---</p> <h2>Configuracoes avancadas</h2> <h3>Trocar o engine de transcricao</h3> <p>No arquivo <code>.env</code>:</p> <pre>
 # Opcoes: groq | whisper-cpu | openai
 STT_ENGINE=groq
-</pre>
-<table>
-<tr><th>Engine</th><th>Velocidade</th><th>Requer internet</th><th>Custo</th></tr>
-<tr><th>`groq`</th><th>Muito rapido</th><th>Sim</th><th>Gratis</th></tr>
-<tr><th>`whisper-cpu`</th><th>Lento</th><th>Nao</th><th>Gratis</th></tr>
-<tr><th>`openai`</th><th>Rapido</th><th>Sim</th><th>Pago ($0.006/min)</th></tr>
-</table>
-<p>---</p>
-<h3>Trocar o provider de LLM (analise de clipes)</h3>
-<pre>
+</pre> <table> <tr><th>Engine</th><th>Velocidade</th><th>Requer internet</th><th>Custo</th></tr> <tr><th>`groq`</th><th>Muito rapido</th><th>Sim</th><th>Gratis</th></tr> <tr><th>`whisper-cpu`</th><th>Lento</th><th>Nao</th><th>Gratis</th></tr> <tr><th>`openai`</th><th>Rapido</th><th>Sim</th><th>Pago ($0.006/min)</th></tr> </table> <p>---</p> <h3>Trocar o provider de LLM (analise de clipes)</h3> <pre>
 # Groq e o padrao (gratis e rapido)
 LLM_PROVIDER=groq
 
@@ -148,57 +59,56 @@ OPENAI_API_KEY=sk-...
 
 LLM_PROVIDER=anthropic
 ANTHROPIC_API_KEY=sk-ant-...
-</pre>
-<p>---</p>
-<h3>Traducao offline (sem internet)</h3>
-<p>Por padrao o projeto usa <strong>M2M100</strong> (modelo da Meta) para traducao — funciona <strong>100% offline</strong> sem precisar de API key.</p>
-<p>Se quiser melhor qualidade contextual, configure um LLM cloud:</p>
-<pre>
+</pre> <p>---</p> <h3>Traducao offline (sem internet)</h3> <p>Por padrao o projeto usa <strong>M2M100</strong> (modelo da Meta) para traducao — funciona <strong>100% offline</strong> sem precisar de API key.</p> <p>Se quiser melhor qualidade contextual, configure um LLM cloud:</p> <pre>
 TRANSLATION_ENGINE=llm-cloud
 LLM_PROVIDER=groq
 GROQ_API_KEY=gsk_...
-</pre>
-<p>---</p>
-<h2>Solucao de problemas</h2>
-<h3>&quot;GROQ_API_KEY nao configurada&quot;</h3>
-<p>Voce nao criou o arquivo <code>.env</code> ou nao preencheu a chave. Siga o passo 4 acima.</p>
-<h3>Transcricao muito lenta</h3>
-<p>Voce esta usando o engine <code>whisper-cpu</code>. Troque para <code>groq</code> no <code>.env</code>.</p>
-<h3>Erro no download do video</h3>
-<p>Atualize o yt-dlp:</p>
-<pre>
+</pre> <p>---</p> <h2>Solucao de problemas</h2> <h3>&quot;GROQ_API_KEY nao configurada&quot;</h3> <p>Voce nao criou o arquivo <code>.env</code> ou nao preencheu a chave. Siga o passo 4 acima.</p> <h3>Transcricao muito lenta</h3> <p>Voce esta usando o engine <code>whisper-cpu</code>. Troque para <code>groq</code> no <code>.env</code>.</p> <h3>Erro no download do video</h3> <p>Atualize o yt-dlp:</p> <pre>
 pip install -U yt-dlp
-</pre>
-<h3>O servidor nao inicia</h3>
-<p>Verifique se instalou todos os requisitos:</p>
-<pre>
+</pre> <h3>O servidor nao inicia</h3> <p>Verifique se instalou todos os requisitos:</p> <pre>
 pip install -r requirements.txt
 pip install -r api/requirements.txt
-</pre>
-<p>Verifique se o ffmpeg esta instalado:</p>
-<pre>
+</pre> <p>Verifique se o ffmpeg esta instalado:</p> <pre>
 ffmpeg -version
-</pre>
-<p>---</p>
-<h2>Requisitos minimos</h2>
-<table>
-<tr><th>Componente</th><th>Minimo</th></tr>
-<tr><th>Python</th><th>3.10+</th></tr>
-<tr><th>RAM</th><th>4 GB</th></tr>
-<tr><th>Disco</th><th>5 GB livres</th></tr>
-<tr><th>Internet</th><th>Para Groq / Edge TTS / downloads</th></tr>
-<tr><th>GPU</th><th>**Nao necessario**</th></tr>
-</table>
-<p>---</p>
-<h2>Tecnologias</h2>
-<ul>
-<li><strong>Transcricao</strong>: Groq Whisper API ou Faster-Whisper (CPU)</li>
-<li><strong>Traducao</strong>: M2M100 (Meta, offline) ou LLM cloud (Groq, OpenAI, Claude)</li>
-<li><strong>TTS</strong>: Edge TTS (Microsoft, gratis) ou Piper (offline)</li>
-<li><strong>Video</strong>: ffmpeg, yt-dlp</li>
-<li><strong>Backend</strong>: FastAPI + WebSocket (Python)</li>
-</ul>
-</div>
-<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-vox2">arckhe-vox2</a></div>
-</body>
-</html>
+</pre> <p>---</p> <h2>Requisitos minimos</h2> <table> <tr><th>Componente</th><th>Minimo</th></tr> <tr><th>Python</th><th>3.10+</th></tr> <tr><th>RAM</th><th>4 GB</th></tr> <tr><th>Disco</th><th>5 GB livres</th></tr> <tr><th>Internet</th><th>Para Groq / Edge TTS / downloads</th></tr> <tr><th>GPU</th><th>**Nao necessario**</th></tr> </table> <p>---</p> <h2>Tecnologias</h2> <ul> <li><strong>Transcricao</strong>: Groq Whisper API ou Faster-Whisper (CPU)</li> <li><strong>Traducao</strong>: M2M100 (Meta, offline) ou LLM cloud (Groq, OpenAI, Claude)</li> <li><strong>TTS</strong>: Edge TTS (Microsoft, gratis) ou Piper (offline)</li> <li><strong>Video</strong>: ffmpeg, yt-dlp</li> <li><strong>Backend</strong>: FastAPI + WebSocket (Python)</li> </ul> </div> <div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-vox2">arckhe-vox2</a></div> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
